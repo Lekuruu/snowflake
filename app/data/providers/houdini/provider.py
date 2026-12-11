@@ -33,7 +33,8 @@ class HoudiniDataProvider(DataProvider):
             config.REDIS_HOST,
             config.REDIS_PORT,
             config.REDIS_DB,
-            config.REDIS_PASSWORD
+            config.REDIS_PASSWORD,
+            protocol=2
         )
 
         self.session_factory = sessionmaker(
