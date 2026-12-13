@@ -267,6 +267,11 @@ class Penguin(MetaplaceProtocol):
 
         infotip.on_close = on_close
 
+    def switch_tip_to_member(self) -> None:
+        infotip = self.get_window('cardjitsu_snowinfotip.swf')
+        infotip.send_payload('switchToMember')
+        self.last_tip = TipPhase.MEMBER_CARD
+
     def hide_tip(self) -> None:
         infotip = self.get_window('cardjitsu_snowinfotip.swf')
         infotip.send_payload('disable')

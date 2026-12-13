@@ -84,7 +84,11 @@ def on_membercard_info_clicked(client: Penguin, data: dict):
         client.hide_tip()
         return
 
-    client.send_tip(TipPhase.MEMBER_CARD)
+    if client.last_tip is None:
+        client.send_tip(TipPhase.MEMBER_CARD)
+        return
+
+    client.switch_tip_to_member()
 
 @session.framework.register('memberCardClick')
 def on_membercard_select(client: Penguin, data: dict):
