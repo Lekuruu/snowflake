@@ -49,7 +49,7 @@ class MetaplaceProtocol(LineOnlyReceiver):
         #       This is just used as a fallback, in case the policy file server is down
         if data.startswith(b'<policy-file-request/>'):
             self.logger.debug(f'-> "{data.decode()}"')
-            self.sendLine(self.server.policy_file.encode())
+            self.transport.write(self.server.policy_file.encode() + b'\x00') # type: ignore
             self.close_connection()
             return
 
