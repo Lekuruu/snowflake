@@ -850,13 +850,15 @@ class Game:
 
             if target_object is None or not isinstance(target_object, Ninja):
                 # Ninja doesn't exist?
+                enemy.reset_sprite_settings()
                 continue
 
             if target_object.hp <= 0:
                 # Ninja was ko'd
+                enemy.reset_sprite_settings()
                 continue
 
-            if target_object.x < enemy.x:
+            if target_object.x <= enemy.x:
                 # Enemy's sprite might be flipped to wrong direction
                 enemy.reset_sprite_settings()
 
