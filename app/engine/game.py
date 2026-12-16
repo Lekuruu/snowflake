@@ -862,11 +862,13 @@ class Game:
                 # Enemy's sprite might be flipped to wrong direction
                 enemy.reset_sprite_settings()
 
-            await enemy.attack_target(target_object)
-
             if target_object.x > enemy.x:
-                # Flip ninja's sprite to face the enemy
+                # Flip ninja's sprite to face the enemy before hit/ko animation
                 target_object.mirror_mode = MirrorMode.X
+            else:
+                target_object.reset_sprite_settings()
+
+            await enemy.attack_target(target_object)
 
             await self.wait_for_animations()
             target_object.reset_sprite_settings()
