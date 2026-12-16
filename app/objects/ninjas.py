@@ -137,6 +137,8 @@ class Ninja(GameObject):
 
         if self.x > x:
             self.mirror_mode = MirrorMode.X
+        else:
+            self.reset_sprite_settings()
 
         for ninja in self.game.ninjas:
             if not ninja.selected_target:
@@ -650,6 +652,8 @@ class WaterNinja(Ninja):
     async def attack_animation(self, x: int, y: int) -> None:
         if self.x > x:
             self.mirror_mode = MirrorMode.X
+        else:
+            self.reset_sprite_settings()
 
         self.animate_object(
             'waterninja_attack_anim',
@@ -773,6 +777,8 @@ class SnowNinja(Ninja):
     async def attack_animation(self, x: int, y: int) -> None:
         if self.x > x:
             self.mirror_mode = MirrorMode.X
+        else:
+            self.reset_sprite_settings()
 
         self.attack_sound()
         self.animate_object(
@@ -916,6 +922,8 @@ class FireNinja(Ninja):
     async def attack_animation(self, x: int, y: int) -> None:
         if self.x > x:
             self.mirror_mode = MirrorMode.X
+        else:
+            self.reset_sprite_settings()
 
         self.attack_sound()
         self.animate_object(

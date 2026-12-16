@@ -107,6 +107,8 @@ class Enemy(GameObject):
 
         if self.x < x:
             self.mirror_mode = MirrorMode.X
+        else:
+            self.reset_sprite_settings()
 
         self.move_animation()
         self.move_object(x, y)
@@ -440,8 +442,9 @@ class Sly(Enemy):
     async def attack_animation(self, x: int, y: int) -> None:
         if self.x < x:
             self.mirror_mode = MirrorMode.X
+        else:
+            self.reset_sprite_settings()
 
-        await delay(0.25)
         self.animate_object(
             'sly_attack_anim',
             play_style='play_once',
@@ -582,6 +585,8 @@ class Scrap(Enemy):
     async def attack_animation(self, x: int, y: int) -> None:
         if self.x < x:
             self.mirror_mode = MirrorMode.X
+        else:
+            self.reset_sprite_settings()
 
         self.animate_object(
             f'scrap_attack_anim',
@@ -764,6 +769,8 @@ class Tank(Enemy):
     async def attack_animation(self, x: int, y: int) -> None:
         if self.x < x:
             self.mirror_mode = MirrorMode.X
+        else:
+            self.reset_sprite_settings()
 
         self.attack_sound()
         self.animate_object(
